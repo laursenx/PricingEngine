@@ -1,6 +1,6 @@
 # PricingEngine
 
-A console-based pricing engine that calculates final prices by applying multiple discount rules. Built as a portfolio assignment for my S4.1 course — the focus is on clean, testable design using SOLID principles and dependency injection without database or HTTP layers.
+Portfolio-opgave (S4.1) – C# konsol-applikation til prisberegning med rabatregler
 
 ## What it does
 
@@ -10,6 +10,7 @@ The engine takes a pricing context (product, price, quantity, customer type, dis
 
 ```
 PricingEngine/
+├── Interfaces/        - Contracts (IDiscountRule, IPricingService)
 ├── Models/            - Domain objects (context, result, enums)
 ├── Services/          - Business logic (discount rules + pricing service)
 └── Program.cs         - Demo runner with test scenarios
@@ -52,18 +53,18 @@ dotnet run --project PricingEngine
 
 ```
 --- Laptop Stand (x1) ---
-Kunde: Standard, Pris pr. stk: 100,00
-  Ingen rabatter
+Customer: Standard, Unit price: 100,00
+  No discounts
 Total: 100,00 -> 100,00
 
 --- USB-C Dock (x3) ---
-Kunde: Standard, Pris pr. stk: 100,00
-  Mængderabat: -15,00 kr. (5%)
+Customer: Standard, Unit price: 100,00
+  Quantity discount: -15,00 (5%)
 Total: 300,00 -> 285,00
 
 --- Mechanical Keyboard (x1) ---
-Kunde: Business, Pris pr. stk: 100,00
-  Business-kunderabat: -10,00 kr. (10%)
+Customer: Business, Unit price: 100,00
+  Business customer discount: -10,00 (10%)
 Total: 100,00 -> 90,00
 ```
 
@@ -103,8 +104,6 @@ Unit tests cover each discount rule in isolation and combined scenarios. No mock
 | TC-06 | Invalid discount code | price=100, qty=1, INVALID | 100.00 |
 | TC-07 | Quantity below threshold | price=100, qty=2 | 200.00 |
 
----
-
 ## Known limitations
 
 Educational project scoped to business logic only:
@@ -112,9 +111,6 @@ Educational project scoped to business logic only:
 - No persistence layer; all data is in-memory
 - No HTTP API; runs as a console application
 - Discount codes are passed in at startup rather than stored externally
-- No validation on negative prices or quantities beyond `required` constraints
-
----
 
 ## AI disclosure
 
